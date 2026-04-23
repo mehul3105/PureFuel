@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PureFuel Nutrition | The Future of Protein</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00843D",
+                        "on-primary": "#ffffff",
+                        "background": "#ffffff",
+                        "on-background": "#1A1A1A",
+                        "surface": "#fcf9f8",
+                        "on-surface": "#1A1A1A",
+                        "emerald-50": "#ECFDF5",
+                        "emerald-600": "#059669",
+                        "emerald-700": "#047857"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "1rem",
+                        "3xl": "2rem"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "display": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .veg-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #00843D;
+        }
+        .veg-box {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1.5px solid #00843D;
+            padding: 2px;
+            width: 16px;
+            height: 16px;
+        }
+        .shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .shimmer::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent,
+                rgba(255, 255, 255, 0.1),
+                transparent
+            );
+            transform: rotate(45deg);
+            transition: 0.5s;
+        }
+        .shimmer:hover::after {
+            left: 120%;
+        }
+        .reveal { opacity: 0; transform: translateY(30px); }
+        
+        @keyframes ripple {
+            0% { transform: scale(1); opacity: 0.4; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+        .ripple-effect {
+            position: absolute;
+            border: 2px solid #00843D;
+            border-radius: 50%;
+            animation: ripple 2s infinite;
+        }
+        .depth-blur {
+            filter: blur(60px);
+            opacity: 0.15;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary/20 overflow-x-hidden">
+<!-- Ambient Background -->
+<div class="fixed inset-0 z-[-1] overflow-hidden">
+<div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary depth-blur rounded-full"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[30%] h-[30%] bg-primary depth-blur rounded-full"></div>
+</div>
+<!-- Social Proof Ticker -->
+<div class="fixed bottom-6 left-6 z-[60] reveal" id="recent-habit">
+<div class="glass px-6 py-3 rounded-full flex items-center gap-3 shadow-xl">
+<div class="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
+<span class="text-xs font-bold tracking-tight opacity-80"><span class="text-primary">Arjun from Mumbai</span> just added 4 cubes to Chai</span>
+</div>
+</div>
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 glass shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+<div class="flex justify-between items-center max-w-screen-2xl mx-auto px-8 md:px-12 py-5">
+<span class="text-2xl font-extrabold tracking-tighter text-on-background font-headline">PureFuel<span class="text-primary italic">.</span></span>
+<div class="hidden md:flex gap-10">
+<a class="font-headline text-sm font-bold tracking-widest uppercase opacity-60 hover:opacity-100 hover:text-primary transition-all" href="#science">Science</a>
+<a class="font-headline text-sm font-bold tracking-widest uppercase opacity-60 hover:opacity-100 hover:text-primary transition-all" href="#usage">Usage</a>
+<a class="font-headline text-sm font-bold tracking-widest uppercase opacity-60 hover:opacity-100 hover:text-primary transition-all" href="#reviews">Reviews</a>
+</div>
+<button class="bg-primary text-white rounded-full px-8 py-2.5 font-headline font-bold text-sm shimmer scale-100 hover:scale-105 active:scale-95 transition-all">
+            Shop Now
+        </button>
+</div>
+</nav>
+<!-- Interactive Hero -->
+<header class="relative min-h-screen flex items-center pt-24 overflow-hidden">
+<div class="max-w-7xl mx-auto px-8 grid lg:grid-cols-2 items-center gap-16 w-full">
+<div class="z-10 reveal">
+<div class="flex items-center gap-3 mb-8">
+<span class="bg-primary/10 text-primary px-4 py-1 rounded-full font-headline font-bold text-[10px] tracking-widest uppercase border border-primary/20">The Pure Innovation</span>
+<div class="flex items-center gap-2 bg-white/50 backdrop-blur px-3 py-1 rounded-full border border-black/5">
+<span class="veg-box"><span class="veg-dot"></span></span>
+<span class="text-[9px] font-bold uppercase tracking-widest">100% Vegetarian</span>
+</div>
+</div>
+<h1 class="text-7xl md:text-8xl font-display font-extrabold tracking-tight text-on-background mb-8 leading-[0.95]">
+                Protein,<br/><span class="text-primary italic">unpacked.</span>
+</h1>
+<p class="text-xl text-on-background/60 font-body leading-relaxed mb-10 max-w-md">
+                No powders. No mess. Just one elegant cube that dissolves perfectly into your favorite daily drink.
+            </p>
+<div class="flex flex-col sm:flex-row items-center gap-6">
+<button class="group w-full sm:w-auto bg-on-background text-white rounded-full px-10 py-5 font-headline font-extrabold text-lg shadow-2xl hover:bg-primary transition-all flex items-center justify-center gap-3">
+                    Start Your Habit
+                    <span class="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span>
+</button>
+<div class="flex items-center gap-4 py-4 px-6 rounded-2xl bg-primary/5 border border-primary/10">
+<span class="text-3xl font-black text-primary leading-none">15g</span>
+<span class="text-[10px] font-bold uppercase tracking-widest leading-tight opacity-50">Protein<br/>Per Serving</span>
+</div>
+</div>
+</div>
+<div class="relative h-[600px] flex items-center justify-center" id="hero-visual">
+<!-- Animated Cube Element -->
+<div class="absolute z-20 w-32 h-32" id="floating-cube">
+<img alt="PureFuel Cube" class="w-full h-full object-contain drop-shadow-[0_20px_50px_rgba(0,132,61,0.3)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6YCEl70kdYeQKbndCnpmrgVK29DFa03vaGyMZDyzUKmPfPc0zaMMi9rUX7Uykgl0WArQ-mGsr2cooyYSaNEIB6GC3v-qRVSO28U21q1TX1JqaVtMRmXBKrzTXvS54TZi-NuOXBMbnzxxoqd1Od7QdfWm1pWRG6AFdRbHWTxcRWq9OgMEmuEDuP4zEpNlUuIZb2zmwWP6zGR0gJhcq55p1E-JdsEWdXE53r-s7XivAsk0sx-AKomrO5QNlKDL6zmpwqP2XxnIhMMc"/>
+</div>
+<!-- Target Beverage -->
+<div class="relative w-full max-w-md aspect-square rounded-[4rem] overflow-hidden shadow-2xl border-[12px] border-white/50" id="beverage-container">
+<div class="absolute inset-0 bg-primary/5 z-10 ripple-container pointer-events-none"></div>
+<img alt="Coffee Cup" class="w-full h-full object-cover scale-110" data-parallax="0.05" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNbDjlc-iOpLQL7r7LC5hqqDTWP-u2lRFV4HA5iDdey6wyuT_WLUKiIOtfkUOXDzdAaqjnm5qe9F1p9V2mBJHv-SdlymJxOv4s1sZpNsuVUaw3as4K0khineqTzzg_PbjcoNwMOkVgrtUjfnHch5sjWqOTobu21LWBrb7apz_OQv73TafHZNsjKrg4Te9emMWeB1m9_a1PEksmQnd5l63_hE1lgKP0VNh5OxW_t9Upmg2oQnlqXHJCFbPqHpDRryfv-DjkwB4X0w4"/>
+</div>
+<!-- Badges -->
+<div class="absolute top-10 right-0 glass p-5 rounded-3xl shadow-xl reveal delay-300">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-xl">temp_preferences_custom</span>
+<span class="text-xs font-bold uppercase tracking-wider">Heat Stable 100°C</span>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Fuel Your Habit Interactive -->
+<section class="py-32 bg-white overflow-hidden" id="usage">
+<div class="max-w-7xl mx-auto px-8">
+<div class="text-center mb-20 reveal">
+<h2 class="text-4xl md:text-6xl font-display font-black tracking-tight mb-6">Fuel Your Habit</h2>
+<p class="text-on-background/50 text-xl font-medium">Select your brew, find your power.</p>
+</div>
+<div class="grid lg:grid-cols-3 gap-8 mb-16">
+<!-- Habit Cards -->
+<button class="habit-card glass group p-10 rounded-[3rem] text-left transition-all hover:bg-primary hover:text-white border-transparent hover:border-white/20 active:scale-95" onclick="selectHabit('Espresso', 2)">
+<div class="w-16 h-16 rounded-full bg-primary/10 group-hover:bg-white/20 flex items-center justify-center mb-8">
+<span class="material-symbols-outlined text-3xl">coffee</span>
+</div>
+<h3 class="text-2xl font-bold mb-2">The Morning Kick</h3>
+<p class="opacity-60 group-hover:opacity-80 text-sm">Perfect for your black coffee or espresso shots.</p>
+</button>
+<button class="habit-card glass group p-10 rounded-[3rem] text-left transition-all hover:bg-primary hover:text-white border-transparent hover:border-white/20 active:scale-95 border-primary/20 bg-primary/5" onclick="selectHabit('Chai', 3)">
+<div class="w-16 h-16 rounded-full bg-primary/10 group-hover:bg-white/20 flex items-center justify-center mb-8">
+<span class="material-symbols-outlined text-3xl">local_cafe</span>
+</div>
+<h3 class="text-2xl font-bold mb-2">Evening Tea</h3>
+<p class="opacity-60 group-hover:opacity-80 text-sm">Balanced protein boost for your chai routine.</p>
+</button>
+<button class="habit-card glass group p-10 rounded-[3rem] text-left transition-all hover:bg-primary hover:text-white border-transparent hover:border-white/20 active:scale-95" onclick="selectHabit('Post-Workout', 6)">
+<div class="w-16 h-16 rounded-full bg-primary/10 group-hover:bg-white/20 flex items-center justify-center mb-8">
+<span class="material-symbols-outlined text-3xl">fitness_center</span>
+</div>
+<h3 class="text-2xl font-bold mb-2">Post-Workout</h3>
+<p class="opacity-60 group-hover:opacity-80 text-sm">High intensity recovery for maximum gains.</p>
+</button>
+</div>
+<div class="glass max-w-2xl mx-auto p-12 rounded-[3rem] text-center reveal" id="habit-suggestion">
+<h4 class="text-sm font-black uppercase tracking-[0.2em] opacity-40 mb-6">Recommendation for <span id="habit-name">Chai</span></h4>
+<div class="flex justify-center items-center gap-4 mb-8">
+<div class="flex -space-x-4">
+<div class="w-12 h-12 bg-primary rounded-xl shadow-lg border-2 border-white"></div>
+<div class="w-12 h-12 bg-primary rounded-xl shadow-lg border-2 border-white"></div>
+<div class="w-12 h-12 bg-primary rounded-xl shadow-lg border-2 border-white"></div>
+</div>
+<span class="text-5xl font-black text-primary"><span id="cube-count">3</span> Cubes</span>
+</div>
+<p class="text-lg font-bold">Total: <span class="text-primary">4.5g Protein</span> per cup</p>
+</div>
+</div>
+</section>
+<!-- The Grit Test Section -->
+<section class="py-32 bg-surface relative overflow-hidden">
+<div class="max-w-7xl mx-auto px-8">
+<div class="grid lg:grid-cols-2 items-center gap-20">
+<div class="reveal">
+<h2 class="text-5xl font-display font-black mb-8 leading-tight">The <span class="italic text-primary underline underline-offset-8">Grit</span> Test</h2>
+<p class="text-xl text-on-background/60 mb-12">Stop drinking clumpy, chalky residue. Our proprietary solid-state technology ensures a crystal clear dissolution every single time.</p>
+<div class="space-y-6">
+<div class="glass p-6 rounded-3xl flex items-center gap-6 border-l-4 border-l-red-400">
+<div class="w-12 h-12 rounded-full bg-red-50 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-red-500">heart_broken</span>
+</div>
+<div>
+<h4 class="font-bold">Standard Whey Powder</h4>
+<p class="text-sm opacity-60">Lumps, mess, and unabsorbed grit at the bottom.</p>
+</div>
+</div>
+<div class="glass p-6 rounded-3xl flex items-center gap-6 border-l-4 border-l-primary">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">verified</span>
+</div>
+<div>
+<h4 class="font-bold">PureFuel Cubes</h4>
+<p class="text-sm opacity-60">Complete molecular dissolution. No taste change.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="relative reveal h-[500px]">
+<div class="absolute inset-0 glass rounded-[4rem] overflow-hidden shadow-inner flex flex-col items-center justify-center">
+<img alt="Clean liquid" class="absolute inset-0 w-full h-full object-cover opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4C4qNs79XEekSKFsee_1nxfpaGtzHwFb3tSCA3v-Euv9D9y44PhszAUXCLUcGjtcx36vssfFD2d8K1pEIXqpOtu38Otx4fMlfVoEL-39cH7AxC3xShwE1v17cAARJ83yrz2VLXAbIzH7tMptwWD1xz4RSBsC7R4ictmUT1wnPwBimp74o3SPemk7j6SMQ3DEM2yyEbW73RtBVI4lIJRbwFV0HauUctR2qqHQ-PQQBiVhoFxJbD5Flzyxqp1YFYuk88bTHCA_PYvc"/>
+<div class="relative z-10 text-center p-12 glass backdrop-blur-3xl rounded-[2rem] border-white/40">
+<span class="text-6xl font-black text-primary italic">0%</span>
+<p class="text-sm font-bold uppercase tracking-widest mt-2">Residue Left Behind</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Advanced Pricing UX -->
+<section class="py-32 bg-white" id="shop">
+<div class="max-w-7xl mx-auto px-8">
+<div class="text-center mb-16 reveal">
+<h2 class="text-4xl md:text-6xl font-display font-black mb-4 tracking-tight">The Value Stack</h2>
+<div class="inline-flex items-center p-1 bg-surface rounded-full border border-black/5 mt-8">
+<button class="px-8 py-2.5 rounded-full text-sm font-bold bg-white shadow-sm" id="btn-once">One-time</button>
+<button class="px-8 py-2.5 rounded-full text-sm font-bold text-on-background/40 hover:text-on-background transition-colors" id="btn-sub">Subscribe &amp; Save 20%</button>
+</div>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<div class="glass p-10 rounded-[3rem] border-transparent hover:border-primary/20 transition-all flex flex-col reveal">
+<h3 class="text-xl font-bold mb-2">Sampler Box</h3>
+<div class="mb-8">
+<span class="text-4xl font-black">₹499</span>
+<span class="text-on-background/40 font-medium">/ 20 Cubes</span>
+</div>
+<ul class="space-y-4 mb-10 flex-grow">
+<li class="flex items-center gap-3 text-sm opacity-70"><span class="material-symbols-outlined text-primary text-sm">check_circle</span> Perfect for 1 week</li>
+<li class="flex items-center gap-3 text-sm opacity-70"><span class="material-symbols-outlined text-primary text-sm">check_circle</span> All-natural formula</li>
+</ul>
+<button class="w-full py-4 rounded-2xl bg-surface font-bold hover:bg-black hover:text-white transition-all">Add to Cart</button>
+</div>
+<div class="glass p-10 rounded-[3rem] border-primary ring-2 ring-primary relative flex flex-col reveal">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-white px-6 py-1.5 rounded-full text-xs font-black uppercase tracking-widest">Best Value</div>
+<h3 class="text-xl font-bold mb-2">Daily Ritual</h3>
+<div class="mb-8">
+<span class="text-4xl font-black">₹1,299</span>
+<span class="text-on-background/40 font-medium">/ 60 Cubes</span>
+</div>
+<ul class="space-y-4 mb-10 flex-grow">
+<li class="flex items-center gap-3 text-sm font-bold"><span class="material-symbols-outlined text-primary">check_circle</span> 1 Month Supply</li>
+<li class="flex items-center gap-3 text-sm font-bold"><span class="material-symbols-outlined text-primary">check_circle</span> Free Sipper Bottle</li>
+<li class="flex items-center gap-3 text-sm font-bold"><span class="material-symbols-outlined text-primary">check_circle</span> Priority Shipping</li>
+</ul>
+<button class="w-full py-5 rounded-2xl bg-primary text-white font-black shadow-xl shimmer hover:scale-105 transition-all">Select Daily Ritual</button>
+</div>
+<div class="glass p-10 rounded-[3rem] border-transparent hover:border-primary/20 transition-all flex flex-col reveal">
+<h3 class="text-xl font-bold mb-2">Family Pack</h3>
+<div class="mb-8">
+<span class="text-4xl font-black">₹2,499</span>
+<span class="text-on-background/40 font-medium">/ 150 Cubes</span>
+</div>
+<ul class="space-y-4 mb-10 flex-grow">
+<li class="flex items-center gap-3 text-sm opacity-70"><span class="material-symbols-outlined text-primary text-sm">check_circle</span> 2.5 Month Supply</li>
+<li class="flex items-center gap-3 text-sm opacity-70"><span class="material-symbols-outlined text-primary text-sm">check_circle</span> 3 Free Recipe E-books</li>
+</ul>
+<button class="w-full py-4 rounded-2xl bg-surface font-bold hover:bg-black hover:text-white transition-all">Add to Cart</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Advanced Footer -->
+<footer class="bg-on-background text-white pt-32 pb-16 px-8">
+<div class="max-w-7xl mx-auto">
+<div class="grid lg:grid-cols-2 gap-20 items-start mb-24">
+<div>
+<span class="text-3xl font-extrabold tracking-tighter mb-8 block font-headline">PureFuel<span class="text-primary italic">.</span></span>
+<p class="text-white/40 max-w-sm text-lg leading-relaxed mb-12">
+                    Revolutionizing how modern humans consume nutrition. No compromises, no residues, just pure fuel.
+                </p>
+<div class="flex gap-4">
+<a class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-all" href="#">
+<span class="material-symbols-outlined">share</span>
+</a>
+<a class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-all" href="#">
+<span class="material-symbols-outlined">mail</span>
+</a>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-12">
+<div class="space-y-6">
+<h4 class="font-black uppercase tracking-widest text-xs opacity-30">Shop</h4>
+<ul class="space-y-4 text-sm font-bold opacity-70">
+<li><a class="hover:text-primary" href="#">Starter Pack</a></li>
+<li><a class="hover:text-primary" href="#">Subscription</a></li>
+<li><a class="hover:text-primary" href="#">Merchandise</a></li>
+</ul>
+</div>
+<div class="space-y-6">
+<h4 class="font-black uppercase tracking-widest text-xs opacity-30">Company</h4>
+<ul class="space-y-4 text-sm font-bold opacity-70">
+<li><a class="hover:text-primary" href="#">Our Story</a></li>
+<li><a class="hover:text-primary" href="#">The Lab</a></li>
+<li><a class="hover:text-primary" href="#">Contact</a></li>
+</ul>
+</div>
+<div class="space-y-6">
+<h4 class="font-black uppercase tracking-widest text-xs opacity-30">Legal</h4>
+<ul class="space-y-4 text-sm font-bold opacity-70">
+<li><a class="hover:text-primary" href="#">Terms</a></li>
+<li><a class="hover:text-primary" href="#">Privacy</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="pt-16 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-8">
+<p class="text-white/30 text-xs font-bold tracking-widest uppercase">© 2024 PureFuel Nutrition India. All rights reserved.</p>
+<div class="flex items-center gap-3">
+<span class="veg-box !border-white/20"><span class="veg-dot !bg-primary"></span></span>
+<span class="text-[10px] font-black uppercase tracking-widest opacity-30">Made in Mumbai, India</span>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Initial Reveal Animations
+    gsap.utils.toArray('.reveal').forEach((el, i) => {
+        gsap.to(el, {
+            scrollTrigger: {
+                trigger: el,
+                start: "top 85%",
+                toggleActions: "play none none none"
+            },
+            opacity: 1,
+            y: 0,
+            duration: 1.2,
+            ease: "expo.out",
+            delay: i * 0.1
+        });
+    });
+
+    // Hero Floating Animation
+    gsap.to("#floating-cube", {
+        y: -30,
+        rotation: 15,
+        duration: 3,
+        repeat: -1,
+        yoyo: true,
+        ease: "power1.inOut"
+    });
+
+    // Scroll-triggered Dissolve Effect
+    gsap.to("#floating-cube", {
+        scrollTrigger: {
+            trigger: "header",
+            start: "top top",
+            end: "bottom top",
+            scrub: true
+        },
+        y: 450,
+        scale: 0.2,
+        opacity: 0,
+        onUpdate: function() {
+            if (this.progress() > 0.8) {
+                createRipple();
+            }
+        }
+    });
+
+    function createRipple() {
+        const container = document.querySelector('.ripple-container');
+        if (container.children.length > 5) return;
+        const ripple = document.createElement('div');
+        ripple.className = 'ripple-effect w-24 h-24 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2';
+        container.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 2000);
+    }
+
+    // Parallax Effect
+    document.addEventListener('mousemove', (e) => {
+        const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+        const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+        
+        gsap.to("[data-parallax]", {
+            x: (i, target) => moveX * target.dataset.parallax * 100,
+            y: (i, target) => moveY * target.dataset.parallax * 100,
+            duration: 1,
+            ease: "power2.out"
+        });
+    });
+
+    // Habit Selector Logic
+    function selectHabit(name, count) {
+        gsap.to("#habit-suggestion", { opacity: 0, scale: 0.95, duration: 0.3, onComplete: () => {
+            document.getElementById('habit-name').innerText = name;
+            document.getElementById('cube-count').innerText = count;
+            gsap.to("#habit-suggestion", { opacity: 1, scale: 1, duration: 0.5, ease: "back.out" });
+        }});
+    }
+
+    // Social Proof Notifications
+    const users = ["Rahul", "Priya", "Ankit", "Sonal", "Vikram"];
+    const cities = ["Bengaluru", "Delhi", "Pune", "Chennai", "Kolkata"];
+    const drinks = ["Espresso", "Green Tea", "Smoothie", "Matcha", "Oats"];
+
+    setInterval(() => {
+        const user = users[Math.floor(Math.random() * users.length)];
+        const city = cities[Math.floor(Math.random() * cities.length)];
+        const drink = drinks[Math.floor(Math.random() * drinks.length)];
+        const cubes = Math.floor(Math.random() * 5) + 2;
+
+        const ticker = document.getElementById('recent-habit');
+        gsap.to(ticker, { opacity: 0, y: 20, duration: 0.5, onComplete: () => {
+            ticker.querySelector('span').innerHTML = `<span class="text-primary">${user} from ${city}</span> just added ${cubes} cubes to ${drink}`;
+            gsap.to(ticker, { opacity: 1, y: 0, duration: 0.5 });
+        }});
+    }, 8000);
+
+    // Pricing Toggle
+    const btnOnce = document.getElementById('btn-once');
+    const btnSub = document.getElementById('btn-sub');
+    
+    btnSub.addEventListener('click', () => {
+        btnSub.classList.add('bg-white', 'shadow-sm');
+        btnSub.classList.remove('text-on-background/40');
+        btnOnce.classList.remove('bg-white', 'shadow-sm');
+        btnOnce.classList.add('text-on-background/40');
+    });
+
+    btnOnce.addEventListener('click', () => {
+        btnOnce.classList.add('bg-white', 'shadow-sm');
+        btnOnce.classList.remove('text-on-background/40');
+        btnSub.classList.remove('bg-white', 'shadow-sm');
+        btnSub.classList.add('text-on-background/40');
+    });
+
+</script>
+</body></html>
